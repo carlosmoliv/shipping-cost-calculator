@@ -1,6 +1,6 @@
 ---
 name: review
-model: claude-opus-4-8
+model: opus
 allowed-tools: Read, Bash
 description: >-
   Architecture and code quality review of uncommitted changes (Step 4 of the
