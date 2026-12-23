@@ -14,6 +14,7 @@ class ShippingCostServiceTest {
     @CsvSource({
             "0.75, 2.99",
             "1,    4.99",
+            "5,    8.99",
     })
     void baseRateComesFromWeightTier(BigDecimal weightKg, BigDecimal expectedBaseRate) {
         assertThat(service.baseRate(weightKg)).isEqualByComparingTo(expectedBaseRate);
