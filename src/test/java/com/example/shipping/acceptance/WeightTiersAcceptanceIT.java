@@ -48,4 +48,32 @@ class WeightTiersAcceptanceIT {
                     .isEqualByComparingTo(expectedBaseRate);
         }
     }
+
+    @Nested
+    @DisplayName("Must add a surcharge of £0.50 per kilogram over 20kg, on top of the £8.99 base")
+    class SurchargeOver20Kg {
+
+        @ParameterizedTest(name = "The one where a {0}kg parcel has a base rate of £{1}")
+        @CsvSource({
+                "25,    11.49",
+                "22.4,  10.19",
+                "25.33, 11.66",
+                "20,    8.99",
+                "50,    23.99",
+        })
+        void baseRateIncludesSurchargeOver20Kg(String weightKg, String expectedBaseRate) {
+            MvcTestResult result = mvc.post().uri("/api/shipping/calculate")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                            { "weightKg": %s, "zone": "DOMESTIC", "orderTotal": 10.00 }
+                            """.formatted(weightKg))
+                    .exchange();
+
+            assertThat(result).hasStatusOk();
+            assertThat(result).bodyJson()
+                    .extractingPath("$.breakdown.baseRate")
+                    .convertTo(InstanceOfAssertFactories.BIG_DECIMAL)
+                    .isEqualByComparingTo(expectedBaseRate);
+        }
+    }
 }
