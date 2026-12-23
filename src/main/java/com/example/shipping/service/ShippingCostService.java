@@ -8,9 +8,16 @@ import org.springframework.stereotype.Service;
 public class ShippingCostService {
 
     private static final BigDecimal FIVE_KG = new BigDecimal("5");
+    private static final BigDecimal SURCHARGE_THRESHOLD_KG = new BigDecimal("20");
+    private static final BigDecimal SURCHARGE_PER_KG = new BigDecimal("0.50");
 
     public BigDecimal baseRate(BigDecimal weightKg) {
-        return tierFor(weightKg).baseRate();
+        return tierFor(weightKg).baseRate().add(surchargeFor(weightKg));
+    }
+
+    private BigDecimal surchargeFor(BigDecimal weightKg) {
+        BigDecimal kgOverThreshold = weightKg.subtract(SURCHARGE_THRESHOLD_KG).max(BigDecimal.ZERO);
+        return SURCHARGE_PER_KG.multiply(kgOverThreshold);
     }
 
     private WeightTier tierFor(BigDecimal weightKg) {
