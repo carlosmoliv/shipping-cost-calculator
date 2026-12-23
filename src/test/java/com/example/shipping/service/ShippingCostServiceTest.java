@@ -33,6 +33,7 @@ class ShippingCostServiceTest {
     @ParameterizedTest(name = "The one where a {0}kg parcel is rejected as invalid")
     @CsvSource({
             "0",
+            "50.01",
     })
     void weightOutsideRangeIsRejected(BigDecimal weightKg) {
         assertThatIllegalArgumentException().isThrownBy(() -> service.baseRate(weightKg));

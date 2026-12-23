@@ -8,13 +8,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class ShippingCostService {
 
+    private static final BigDecimal MAX_WEIGHT_KG = new BigDecimal("50");
     private static final BigDecimal FIVE_KG = new BigDecimal("5");
     private static final BigDecimal SURCHARGE_THRESHOLD_KG = new BigDecimal("20");
     private static final BigDecimal SURCHARGE_PER_KG = new BigDecimal("0.50");
 
     public BigDecimal baseRate(BigDecimal weightKg) {
-        if (weightKg.signum() <= 0) {
-            throw new IllegalArgumentException("Parcel weight must be greater than 0kg");
+        if (weightKg.signum() <= 0 || weightKg.compareTo(MAX_WEIGHT_KG) > 0) {
+            throw new IllegalArgumentException("Parcel weight must be greater than 0kg and at most 50kg");
         }
         return tierFor(weightKg).baseRate()
                 .add(surchargeFor(weightKg))
