@@ -2,6 +2,7 @@ package com.example.shipping.service;
 
 import com.example.shipping.model.WeightTier;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,7 +13,9 @@ public class ShippingCostService {
     private static final BigDecimal SURCHARGE_PER_KG = new BigDecimal("0.50");
 
     public BigDecimal baseRate(BigDecimal weightKg) {
-        return tierFor(weightKg).baseRate().add(surchargeFor(weightKg));
+        return tierFor(weightKg).baseRate()
+                .add(surchargeFor(weightKg))
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     private BigDecimal surchargeFor(BigDecimal weightKg) {

@@ -23,6 +23,7 @@ class ShippingCostServiceTest {
     @ParameterizedTest(name = "The one where a {0}kg parcel pays the surcharge, for a base rate of £{1}")
     @CsvSource({
             "25, 11.49",
+            "25.33, 11.66",
     })
     void surchargeAddedPerKgOver20(BigDecimal weightKg, BigDecimal expectedBaseRate) {
         assertThat(service.baseRate(weightKg)).isEqualByComparingTo(expectedBaseRate);
