@@ -1,0 +1,20 @@
+package com.example.shipping.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.math.BigDecimal;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+class ShippingCostServiceTest {
+
+    private final ShippingCostService service = new ShippingCostService();
+
+    @ParameterizedTest(name = "The one where a {0}kg parcel has a base rate of £{1}")
+    @CsvSource({
+            "0.75, 2.99",
+    })
+    void baseRateComesFromWeightTier(BigDecimal weightKg, BigDecimal expectedBaseRate) {
+        assertThat(service.baseRate(weightKg)).isEqualByComparingTo(expectedBaseRate);
+    }
+}
