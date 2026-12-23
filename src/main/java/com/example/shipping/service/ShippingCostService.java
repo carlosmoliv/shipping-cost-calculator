@@ -13,6 +13,9 @@ public class ShippingCostService {
     private static final BigDecimal SURCHARGE_PER_KG = new BigDecimal("0.50");
 
     public BigDecimal baseRate(BigDecimal weightKg) {
+        if (weightKg.signum() <= 0) {
+            throw new IllegalArgumentException("Parcel weight must be greater than 0kg");
+        }
         return tierFor(weightKg).baseRate()
                 .add(surchargeFor(weightKg))
                 .setScale(2, RoundingMode.HALF_UP);

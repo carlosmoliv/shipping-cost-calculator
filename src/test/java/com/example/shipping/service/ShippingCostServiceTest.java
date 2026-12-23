@@ -1,6 +1,7 @@
 package com.example.shipping.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 import java.math.BigDecimal;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -27,5 +28,13 @@ class ShippingCostServiceTest {
     })
     void surchargeAddedPerKgOver20(BigDecimal weightKg, BigDecimal expectedBaseRate) {
         assertThat(service.baseRate(weightKg)).isEqualByComparingTo(expectedBaseRate);
+    }
+
+    @ParameterizedTest(name = "The one where a {0}kg parcel is rejected as invalid")
+    @CsvSource({
+            "0",
+    })
+    void weightOutsideRangeIsRejected(BigDecimal weightKg) {
+        assertThatIllegalArgumentException().isThrownBy(() -> service.baseRate(weightKg));
     }
 }
