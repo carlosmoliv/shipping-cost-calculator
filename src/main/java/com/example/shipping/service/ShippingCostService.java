@@ -2,7 +2,9 @@ package com.example.shipping.service;
 
 import com.example.shipping.model.WeightTier;
 import java.math.BigDecimal;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ShippingCostService {
 
     private static final BigDecimal FIVE_KG = new BigDecimal("5");
