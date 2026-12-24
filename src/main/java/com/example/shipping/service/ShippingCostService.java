@@ -15,7 +15,7 @@ public class ShippingCostService {
 
     public BigDecimal baseRate(BigDecimal weightKg) {
         if (weightKg.signum() <= 0 || weightKg.compareTo(MAX_WEIGHT_KG) > 0) {
-            throw new IllegalArgumentException("Parcel weight must be greater than 0kg and at most 50kg");
+            throw new InvalidWeightException("Parcel weight must be greater than 0kg and at most 50kg");
         }
         return tierFor(weightKg).baseRate()
                 .add(surchargeFor(weightKg))
